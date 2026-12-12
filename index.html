@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <title>Date-Würfel Wien & Tulln</title>
-<meta name="claude:search" content="Mobile Date-Ideen-App für Wien und Tulln mit Zufallsgenerator: Man würfelt eine Date-Idee aus über 80 recherchierten Vorschlägen inklusive Geheimtipps. Filter nach Stadt, Budget, Kategorie und Tageszeit, Merkliste. Die Minimalistisches, liebliches Design auf schwarzem Hintergrund mit Silber- und Rosé-Akzenten und langsam fallenden Herzen; Karten-Flip beim Würfeln, Schwarz-Weiß-Illustration je Idee, Herz-Explosion beim Merken; die Oberfläche zeigt Live-Wetter für Wien und Tulln und passt Hell/Dunkel, Animationen und Vorschläge daran an (Sonne, Wolken, Regen, Schnee, Nacht).">
+<meta name="claude:search" content="Mobile Date-Ideen-App für Wien und Tulln mit Zufallsgenerator: Man würfelt eine Date-Idee aus über 80 recherchierten Vorschlägen inklusive Geheimtipps. Filter nach Stadt, Budget, Kategorie und Tageszeit, Merkliste. Die Schwarzes Glas-Design mit rosa-violettem Aurora-Leuchten, Silber- und Pink-Akzenten und langsam fallenden Herzen; Karten-Flip beim Würfeln, Schwarz-Weiß-Illustration je Idee, Herz-Explosion beim Merken; die Oberfläche zeigt Live-Wetter für Wien und Tulln und passt Hell/Dunkel, Animationen und Vorschläge daran an (Sonne, Wolken, Regen, Schnee, Nacht).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -105,11 +105,46 @@ select option{color:#111;background:#fff}
 .burst svg{width:100%;height:100%;display:block}
 @keyframes bu{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.2) rotate(var(--r));opacity:0}}
 #hp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+
+/* v3 */
+:root{--pink:#ff6fa5;--pink2:#ff9cc2}
+body{background:#050305!important}
+#aur{position:fixed;inset:-20%;z-index:0;pointer-events:none;filter:blur(60px);opacity:.55}
+#aur i{position:absolute;border-radius:50%;animation:blob 22s ease-in-out infinite alternate}
+#aur i:nth-child(1){width:55vmax;height:55vmax;left:-10%;top:-15%;background:radial-gradient(circle,#ff4f93 0,transparent 65%)}
+#aur i:nth-child(2){width:50vmax;height:50vmax;right:-15%;top:25%;background:radial-gradient(circle,#7b3fe4 0,transparent 65%);animation-duration:28s}
+#aur i:nth-child(3){width:45vmax;height:45vmax;left:10%;bottom:-25%;background:radial-gradient(circle,#c0c0c0 0,transparent 60%);opacity:.35;animation-duration:34s}
+@keyframes blob{to{transform:translate(8vw,6vh) scale(1.15)}}
+body[data-w=regen] #aur{opacity:.35}body[data-w=sonne] #aur i:nth-child(2){background:radial-gradient(circle,#ffb36b 0,transparent 65%)}
+h1{background:linear-gradient(100deg,#fff 0%,#ffc2d9 30%,#c9c9c9 55%,#ff8fbb 80%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 0 18px rgba(255,111,165,.35))}
+@keyframes shine{to{background-position:-200% 0}}
+.sub{color:var(--pink2)!important}
+.card{background:rgba(18,12,16,.62)!important;background-image:none!important;border:1px solid rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,111,165,.12) inset,0 0 60px rgba(255,111,165,.12)!important}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(255,255,255,.7),rgba(255,111,165,.55) 35%,transparent 55%,rgba(192,192,192,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card.glow{animation:glow 1.1s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(255,111,165,.9),0 0 120px rgba(255,111,165,.7)}100%{box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(255,111,165,.12)}}
+.art{background:radial-gradient(120% 90% at 70% 10%,rgba(255,111,165,.25),rgba(20,14,18,.9) 60%)!important;color:#f1d6e0!important;filter:none!important}
+.art::after{background:linear-gradient(transparent 50%,rgba(18,12,16,.95))!important}
+.dice{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#ff8fbb,#ff4f93 45%,#d6337a)!important;color:#fff!important;box-shadow:0 10px 30px rgba(255,79,147,.45),inset 0 1px 0 rgba(255,255,255,.5)!important;font-weight:600!important}
+.dice::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.dice svg{width:24px;height:24px;flex:none}
+.dice.spin svg{animation:dspin .7s cubic-bezier(.3,.7,.2,1)}
+@keyframes dspin{to{transform:rotate(720deg) scale(1)}50%{transform:rotate(360deg) scale(1.4)}}
+.heart{border-color:rgba(255,111,165,.4)!important}
+.heart[aria-pressed=true]{background:linear-gradient(135deg,#ff8fbb,#ff4f93)!important;color:#fff!important;box-shadow:0 0 24px rgba(255,79,147,.6)}
+.chips button[aria-pressed=true]{background:linear-gradient(135deg,#fff,#ffc2d9 50%,#c9c9c9)!important}
+.tag.gem{background:linear-gradient(135deg,#ff8fbb,#ff4f93)!important;color:#fff!important}
+.row em{background:linear-gradient(135deg,#ff8fbb,#ff4f93)!important;color:#fff!important}
+.ring{position:fixed;z-index:8;pointer-events:none;border:2px solid var(--pink);border-radius:50%;width:20px;height:20px;margin:-10px;animation:ring .7s ease-out forwards}
+@keyframes ring{to{transform:scale(18);opacity:0;border-width:1px}}
+.spark{position:fixed;z-index:9;pointer-events:none;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff,0 0 14px var(--pink);animation:bu 1s cubic-bezier(.15,.7,.3,1) forwards}
+.heartf{filter:drop-shadow(0 0 6px rgba(255,111,165,.55))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body data-w="regen">
-<div id="sky" aria-hidden="true"></div>
+<div id="aur" aria-hidden="true"><i></i><i></i><i></i></div><div id="sky" aria-hidden="true"></div>
 <main>
   <h1>Date<b>würfel</b></h1>
   <p class="sub">Für zwei, in Wien &amp; Tulln. Ein Tipp, und das Wetter entscheidet mit.</p>
@@ -123,10 +158,10 @@ select option{color:#111;background:#fff}
     <div class="city" id="cCity">Bereit?</div>
     <h3 id="cName">Tippe auf Würfeln</h3>
     <div class="tags" id="cTags"></div>
-    <p id="cDesc">Über 80 recherchierte Ideen, von Klassikern bis zu echten Geheimtipps. Bei Regen und Schnee kommen eher Indoor-Ideen, bei Sonne eher Outdoor.</p>
+    <p id="cDesc">Über 130 recherchierte Ideen, von Klassikern bis zu echten Geheimtipps. Bei Regen und Schnee kommen eher Indoor-Ideen, bei Sonne eher Outdoor.</p>
     <div class="where" id="cWhere"></div>
     <div class="go">
-      <button class="dice" id="roll">Würfeln</button>
+      <button class="dice" id="roll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/></svg>Würfeln</button>
       <button class="heart" id="fav" aria-pressed="false" aria-label="Merken" disabled>♡</button>
     </div>
   </article></div>
@@ -134,7 +169,7 @@ select option{color:#111;background:#fff}
 
   <h2>Filter</h2>
   <div class="filters">
-    <label>Stadt<select id="fCity"><option value="">Wien &amp; Tulln</option><option value="W">Nur Wien</option><option value="T">Nur Tulln</option></select></label>
+    <label>Stadt<select id="fCity"><option value="">Wien &amp; Tulln</option><option value="W">Nur Wien</option><option value="T">Nur Tulln</option><option value="U">Ausflüge ins Umland</option></select></label>
     <label>Budget<select id="fBud"><option value="9">Egal</option><option value="0">Gratis</option><option value="1">bis €</option><option value="2">bis €€</option><option value="3">bis €€€</option></select></label>
     <label>Kategorie<select id="fCat"><option value="">Alle</option></select></label>
     <label>Tageszeit<select id="fTime"><option value="">Egal</option><option value="d">Tagsüber</option><option value="a">Abends</option><option value="n">Nachts</option></select></label>
@@ -243,13 +278,61 @@ const D=[
 ["Kellergassen am Wagram","T","Essen",1,"o","a",1,"","Durch die Kellergassen der Weinregion Wagram schlendern und bei einem Heurigen einkehren.","Wagram, ca. 15 Min. von Tulln"],
 ["Aubad Tulln","T","Aktiv",1,"o","d",0,"s","Badesee in den Donauauen, im Sommer der Treffpunkt für einen Nachmittag.","Aubad, Tulln"],
 ["Picknick im Grünen","T","Romantik",0,"o","d",0,"s","Korb packen und im Wasserpark oder an der Donau einen ruhigen Platz suchen.","Wasserpark, Tulln"],
+// Neu: Wien
+["Wiener Silvesterpfad","W","Saison",0,"o","n",0,"w","Am 31.12. durch die Innenstadt: Bühnen, Walzer-Crashkurs, Punsch und um Mitternacht die Pummerin.","Innere Stadt, 1010"],
+["Silvester-Schifffahrt auf der Donau","W","Saison",3,"b","n",0,"w","Dinner an Bord und Feuerwerk vom Wasser aus. Früh buchen.","Schiffstation Reichsbrücke, 1020"],
+["Christkindlmarkt am Rathausplatz","W","Saison",1,"o","a",0,"w","Der große Klassiker mit Herzerlbaum und Lichtern im Park.","Rathausplatz, 1010"],
+["Altwiener Christkindlmarkt Freyung","W","Saison",1,"o","a",1,"w","Ruhiger, traditioneller Markt mit Kunsthandwerk und Musik.","Freyung, 1010"],
+["Art Advent am Karlsplatz","W","Saison",1,"o","a",1,"w","Kunsthandwerksmarkt vor der Karlskirche, mit Bio-Punsch und Strohkinderbereich.","Karlsplatz, 1040"],
+["Tanzkurs für die Ballsaison","W","Romantik",2,"i","n",0,"w","Walzer lernen, bevor im Jänner die Ballsaison startet. Viele Tanzschulen bieten Paarkurse.","Tanzschulen in ganz Wien"],
+["Monami Café-Bar","W","Bar",1,"i","n",1,"","Vintage-Möbel, gedimmtes Licht und ein Fotoautomat im Keller für Andenken.","Theobaldgasse 9, 1060"],
+["Live-Jazz im ZWE","W","Bar",1,"i","n",1,"","Jeden Abend Jazz, regelmäßig Jam Sessions gegen freie Spende.","Floßgasse 4, 1020"],
+["Luster Bar","W","Bar",2,"i","n",1,"","Kleine Cocktailbar mit Kronleuchtern und sehr guten Drinks.","Windmühlgasse 32, 1060"],
+["Frühstück im Bett","W","Romantik",1,"i","d",1,"","Brunch-Box vorbestellen (z.B. Brotkost im 5. Bezirk) und gar nicht erst aufstehen.","Zustellung oder Abholung"],
+["Bouldern & Tennis auf der Marswiese","W","Aktiv",1,"b","d",1,"","Sportzentrum am Waldrand mit Kletterwand, Tennis und frischer Luft.","Neuwaldegger Straße 57a, 1170"],
+["Stadtwanderweg 5 nach Falkenberg","W","Natur",0,"o","d",1,"","Rund 10 km von Stammersdorf durch Felder und Weinberge mit Blick auf die Stadt.","Start: Stammersdorf, Straßenbahn 31"],
+["Mondschein-Picknick auf der Alten Donau","W","Romantik",2,"o","n",1,"s","Bei Vollmond Boot mieten, Picknickkorb dazu und über das dunkle Wasser gleiten.","An der oberen Alten Donau 6, 1210"],
+["Café Central","W","Essen",2,"i","d",0,"","Prachtvolles Kaffeehaus unter Gewölben, in dem schon Freud und Trotzki saßen.","Herrengasse 14, 1010"],
+["Prunksaal der Nationalbibliothek","W","Kultur",1,"i","d",0,"","Einer der schönsten Bibliothekssäle der Welt, barock und atemberaubend.","Josefsplatz 1, 1010"],
+["Haus der Musik","W","Kultur",2,"i","x",0,"","Die Wiener Philharmoniker virtuell dirigieren und Klänge ertasten.","Seilerstätte 30, 1010"],
+["Dachführung im Naturhistorischen Museum","W","Kultur",2,"o","d",1,"","Raus aufs Dach zwischen die Statuen, mit Blick über den Maria-Theresien-Platz.","Burgring 7, 1010"],
+["Donnerstagabend im KHM","W","Kultur",2,"i","a",0,"","Abends ist das Kunsthistorische Museum länger offen. Danach Drink im Kuppelcafé.","Maria-Theresien-Platz, 1010"],
+["Ottakringer Brauerei","W","Bar",2,"i","a",0,"","Brauereiführung mit Verkostung, danach ins Brauerei-Lokal.","Ottakringer Platz 1, 1160"],
+["Würstel beim Bitzinger nach der Oper","W","Essen",1,"o","n",0,"","Käsekrainer mit Blick auf die Oper, sehr wienerisch und sehr spät noch offen.","Albertinaplatz, 1010"],
+["Stephansdom: Südturm & Katakomben","W","Kultur",1,"i","d",0,"","343 Stufen hoch zur Türmerstube, danach hinunter in die Katakomben.","Stephansplatz, 1010"],
+["Michaelergruft","W","Kultur",1,"i","d",1,"","Mumifizierte Wiener in barocken Särgen. Gruselig schön, Führung nötig.","Michaelerplatz, 1010"],
+["Republik Kugelmugel","W","Kultur",0,"o","d",1,"","Ein kugelrundes Haus im Prater, das sich als eigener Staat erklärt hat.","Antifaschismusplatz, Prater, 1020"],
+["Habsburgwarte am Hermannskogel","W","Natur",0,"o","d",1,"","Wanderung auf Wiens höchsten Berg zum Aussichtsturm.","Hermannskogel, 1190"],
+["Drinks im Dachboden","W","Bar",2,"i","n",0,"","Bar im 25hours Hotel mit Blick über die Dächer bis zum Rathaus.","Lerchenfelder Straße 1–3, 1070"],
+["Glacis Beisl im MQ","W","Essen",2,"b","a",1,"","Versteckter Gastgarten hinter dem MuseumsQuartier, Wiener Küche mit Wein.","Breite Gasse 4, 1070"],
+["Enzis im MuseumsQuartier","W","Romantik",0,"o","a",0,"s","Auf den bunten Liegemöbeln im MQ-Hof chillen, Getränk dazu, Leute beobachten.","Museumsplatz 1, 1070"],
+["Sonnenuntergang an der Gloriette","W","Romantik",0,"o","a",0,"","Durch den Schlosspark hinauf und Schönbrunn mit der Stadt dahinter leuchten sehen.","Schönbrunner Schlosspark, 1130"],
+["Candle-Light-Dinner im Riesenrad","W","Romantik",3,"i","n",1,"","Ein eigener Waggon mit Dinner, während das Rad sich dreht. Teuer, aber unvergesslich.","Wiener Prater, 1020"],
+["Kabarett im Simpl","W","Kultur",2,"i","n",0,"","Traditionsreiche Kabarettbühne. Gemeinsam lachen ist das beste Date.","Wollzeile 36, 1010"],
+["Spanische Hofreitschule: Morgenarbeit","W","Kultur",2,"i","d",0,"","Die Lipizzaner beim Training zuschauen, entspannter als die große Vorführung.","Michaelerplatz 1, 1010"],
+// Neu: Tulln
+["Minoritenkirche Tulln","T","Kultur",0,"i","d",1,"","Prachtvolle Rokokokirche, kaum besucht und wunderbar ruhig.","Minoritenplatz, Tulln"],
+["Sommerabend an der Donaubühne","T","Kultur",1,"o","n",0,"s","Konzerte und Open-Air-Kino direkt an der Donau.","Donaulände, Tulln"],
+// Neu: Umgebung
+["Dürnstein & Ruine","U","Ausflug",0,"o","d",0,"","Blauer Kirchturm, enge Gassen und hinauf zur Burgruine mit Blick über die Wachau.","Dürnstein, Wachau (ca. 1 h)"],
+["Stift Melk","U","Ausflug",2,"i","d",0,"","Barockes Benediktinerstift mit prachtvoller Bibliothek hoch über der Donau.","Melk (ca. 1 h)"],
+["Stift Klosterneuburg","U","Ausflug",2,"i","d",0,"","Führung durch Stift und Weingut, danach Wein in der Vinothek.","Klosterneuburg (ca. 20 Min.)"],
+["Krems: Altstadt & Kunstmeile","U","Ausflug",1,"b","d",0,"","Durch das Steiner Tor bummeln, dann Karikaturmuseum oder Kunsthalle.","Krems an der Donau"],
+["Aussicht vom Stift Göttweig","U","Ausflug",1,"o","d",1,"","Das Stift thront über dem Donautal, die Terrasse hat einen der schönsten Blicke Österreichs.","Furth bei Göttweig"],
+["Burg Kreuzenstein","U","Ausflug",2,"b","d",1,"","Märchenburg wie aus einem Film, mit Führung durch Rüstkammer und Burghof.","Leobendorf (ca. 30 Min.)"],
+["Loisium Kellerwelt","U","Ausflug",2,"i","d",1,"","Mystischer Rundgang durch jahrhundertealte Weinkeller, mit Verkostung.","Langenlois, Kamptal"],
+["Seegrotte Hinterbrühl","U","Ausflug",2,"i","d",1,"","Bootsfahrt auf Europas größtem unterirdischem See. Perfekt bei Regen.","Hinterbrühl (ca. 30 Min.)"],
+["Römertherme Baden","U","Ausflug",2,"i","x",0,"","Thermalwasser unter einer riesigen Glaskuppel, danach durch Baden bummeln.","Baden bei Wien"],
+["Schloss Grafenegg","U","Ausflug",1,"o","a",1,"","Märchenschloss mit Park. Im Advent mit Markt, im Sommer mit Konzerten.","Grafenegg, nahe Krems"],
+["Burg Liechtenstein","U","Ausflug",1,"o","d",1,"","Kleine Burg am Rand des Wienerwalds, mit kurzem Waldspaziergang.","Maria Enzersdorf"],
+["Wanderung zur Sophienalpe","U","Ausflug",0,"o","d",0,"","Wienerwald-Runde mit Einkehr im Gasthaus auf der Alpe.","Sophienalpe, Wienerwald"],
 // Überall
 ["Gemeinsam kochen","B","Romantik",1,"i","a",0,"","Ein Land würfeln, Rezept raussuchen, zusammen einkaufen und kochen.","Zu Hause"],
 ["Fotospaziergang","B","Kultur",0,"o","d",0,"","Jede Person hat 20 Fotos und ein Thema, am Ende vergleicht ihr.","Irgendwo in deiner Stadt"],
 ["Spieleabend mit Punsch","B","Romantik",0,"i","n",0,"w","Brettspiele, Decke, selbstgemachter Punsch. Der Verlierer kocht nächstes Mal.","Zu Hause"],
 ["Spontaner Zug ins Blaue","B","Aktiv",1,"b","d",1,"","Zum Bahnhof, nächsten Regionalzug nehmen, an der dritten Station aussteigen.","Wien Franz-Josefs-Bahnhof oder Tulln"]
 ];
-const CITY={W:"Wien",T:"Tulln",B:"Wien & Tulln"},BUD=["Gratis","€","€€","€€€"],IO={i:"Drinnen",o:"Draußen",b:"Drinnen & draußen"},TM={d:"Tagsüber",a:"Abends",n:"Nachts",x:"Jederzeit"};
+const CITY={W:"Wien",T:"Tulln",B:"Wien & Tulln",U:"Ausflug"},BUD=["Gratis","€","€€","€€€"],IO={i:"Drinnen",o:"Draußen",b:"Drinnen & draußen"},TM={d:"Tagsüber",a:"Abends",n:"Nachts",x:"Jederzeit"};
 const WX={
  sonne:{l:"Sonnig",s:"Raus mit euch, Outdoor-Ideen haben Vorrang.",w:{o:3,b:2,i:.6}},
  wolken:{l:"Bewölkt",s:"Alles geht, leichter Vorrang für Mischformen.",w:{o:1.2,b:1.6,i:1.2}},
@@ -276,7 +359,7 @@ const ART={
  Saison:`<g ${L}><path d="M10 24c50 26 100 26 150 0s100-26 150 0"/><path d="M160 46l30 40h-16l24 32h-76l24-32h-16z"/><path d="M160 118v14M150 132h20"/></g><g fill="currentColor"><circle cx="40" cy="38" r="3"/><circle cx="80" cy="46" r="3"/><circle cx="120" cy="40" r="3"/><circle cx="200" cy="38" r="3"/><circle cx="240" cy="46" r="3"/><circle cx="280" cy="40" r="3"/></g>`
 };
 const SKY={W:`<g ${L} opacity=".35"><circle cx="40" cy="100" r="26"/><path d="M40 74v52M14 100h52M22 82l36 36M58 82l-36 36M28 132l12-6 12 6"/><path d="M284 132V70l6-26 6 26v62"/></g>`,T:`<g ${L} opacity=".35"><path d="M0 128h320"/><path d="M0 110c40-18 80-18 120 0s80 18 120 0 60-14 80-6"/><path d="M40 110v18M120 110v18M200 110v18"/></g>`,B:""};
-function artFor(d){return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">${SKY[d[1]]||""}${ART[d[2]]||ART.Romantik}</svg>`}
+function artFor(d){if(d[1]==="U")d=[d[0],"B",d[2]==="Ausflug"?"Natur":d[2]];return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">${SKY[d[1]]||""}${ART[d[2]]||ART.Romantik}</svg>`}
 function buzz(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}try{$("hpl").click()}catch(e){}}
 const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#f3b4c6"/></svg>';
 function burst(el){
@@ -296,7 +379,7 @@ $("wxc").innerHTML=`<button data-w="live" aria-pressed="false">Live</button>`+Ob
 
 function filtered(){
  const c=$("fCity").value,b=+$("fBud").value,k=$("fCat").value,t=$("fTime").value,g=$("fGem").checked,s=$("fSea").checked;
- return D.filter(d=>(!c||d[1]===c||d[1]==="B")&&d[3]<=b&&(!k||d[2]===k)&&(!t||d[5]===t||d[5]==="x")&&(!g||d[6])&&(s||!d[7]||!season||d[7]===season));
+ return D.filter(d=>(!c||d[1]===c||(d[1]==="B"&&c!=="U"))&&d[3]<=b&&(!k||d[2]===k)&&(!t||d[5]===t||d[5]==="x")&&(!g||d[6])&&(s||!d[7]||!season||d[7]===season));
 }
 function score(d){
  const W=WX[weather];let w=W.w[d[4]];
@@ -326,12 +409,25 @@ function show(d){
  $("cWhere").innerHTML=`${esc(d[9])} · <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Karte</a>`;
  $("fav").disabled=false;const on=favs.includes(d[0]);$("fav").setAttribute("aria-pressed",on);$("fav").textContent=on?"♥":"♡";
 }
+function fx(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const b=$("roll").getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
+ const r=document.createElement("i");r.className="ring";r.style.cssText=`left:${x}px;top:${y}px`;document.body.appendChild(r);setTimeout(()=>r.remove(),750);
+ const c=$("card").getBoundingClientRect(),cx=c.left+c.width/2,cy=c.top+c.height*.35;
+ for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,d=80+Math.random()*140,h=document.createElement("i"),sp=i%3===0;h.className=sp?"spark":"burst";if(!sp)h.innerHTML=HEART;
+  h.style.cssText=`left:${cx}px;top:${cy}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px;--r:${(Math.random()*90-45)|0}deg;`+(sp?"":`width:${12+Math.random()*14}px;height:${12+Math.random()*14}px`);
+  document.body.appendChild(h);setTimeout(()=>h.remove(),1050)}
+}
 function roll(){
  buzz();
- const card=$("card"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,d=pick();
+ const card=$("card"),btn=$("roll"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,d=pick(),L=filtered();
+ btn.classList.remove("spin");void btn.offsetWidth;btn.classList.add("spin");
  if(reduce){show(d);return}
- card.classList.remove("in");card.classList.add("out");
- setTimeout(()=>{show(d);card.classList.remove("out");void card.offsetWidth;card.classList.add("in")},220);
+ card.classList.remove("in","glow");card.classList.add("out");
+ setTimeout(()=>{
+  card.classList.remove("out");void card.offsetWidth;card.classList.add("in");
+  let n=0;const t=setInterval(()=>{if(L.length)$("cName").textContent=L[Math.floor(Math.random()*L.length)][0];if(++n>6){clearInterval(t);show(d);card.classList.add("glow");fx();buzz()}},60);
+ },220);
 }
 function rows(L){return L.map(d=>`<button class="row" data-n="${esc(d[0])}"><div><b>${esc(d[0])}</b><span>${CITY[d[1]]} · ${d[2]} · ${BUD[d[3]]} · ${IO[d[4]]}</span></div>${d[6]?"<em>Tipp</em>":""}</button>`).join("")}
 function renderLists(){
@@ -348,8 +444,8 @@ function sky(){
  if(weather==="nacht")for(let i=0;i<60;i++)h+=`<i class="star" style="left:${R()*100}%;top:${R()*70}%;animation-delay:${-R()*3}s"></i>`;
  if(weather==="wolken"||weather==="regen")for(let i=0;i<4;i++)h+=`<i class="cloud" style="top:${R()*40}%;width:${140+R()*160}px;animation-duration:${40+R()*40}s;animation-delay:${-R()*60}s"></i>`;
  if(weather==="sonne")h+='<i class="sun"></i>';
- const HC=["#f3b4c6","#d9d9d9","#e8a0b4","#bfbfbf","#ffd6e2"];
- for(let i=0;i<22;i++){const z=10+R()*22,c=HC[i%HC.length],f=R()<.5;h+=`<i class="heartf" style="left:${R()*100}%;width:${z}px;height:${z}px;opacity:${.18+R()*.35};--r:${(R()*80-40)|0}deg;animation-duration:${16+R()*18}s;animation-delay:${-R()*34}s"><svg viewBox="0 0 24 24" style="animation-duration:${3+R()*3}s"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="${f?c:"none"}" stroke="${c}" stroke-width="1.3"/></svg></i>`}
+ const HC=["#ff6fa5","#ff9cc2","#ffc2d9","#ff4f93","#f3b4c6"];
+ for(let i=0;i<34;i++){const z=12+R()*26,c=HC[i%HC.length],f=R()<.7;h+=`<i class="heartf" style="left:${R()*100}%;width:${z}px;height:${z}px;opacity:${.35+R()*.45};--r:${(R()*80-40)|0}deg;animation-duration:${16+R()*18}s;animation-delay:${-R()*34}s"><svg viewBox="0 0 24 24" style="animation-duration:${3+R()*3}s"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="${f?c:"none"}" stroke="${c}" stroke-width="1.3"/></svg></i>`}
  s.innerHTML=h;
 }
 let live=null,manual=false;
